@@ -12,10 +12,13 @@ class UserManagementService:
             results = session.exec(statement).all()
         return results
 
-    def get_user_by_key(self, id):
-
+    def get_user_by_username_and_email(self, username: str, email: str):
+        results = []
         with Session(engine) as session:
-            results = session.get(User, id)
+            statement = select(User).where(
+                User.username == username, User.email == email
+            )
+            results = session.exec(statement).all()
         return results
 
     def insert_user(self, user: User):

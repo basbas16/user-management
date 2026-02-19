@@ -18,9 +18,9 @@ async def lifespan(app: FastAPI):
     print("On Stop")
 
 
-fast_api_app = FastAPI(title="Book Manament", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Book Manament", version="1.0.0", lifespan=lifespan)
 
-fast_api_app.include_router(user_management_router)
+app.include_router(user_management_router)
 
 
 origins = [
@@ -28,7 +28,7 @@ origins = [
     "http://localhost:3000",
 ]
 
-fast_api_app.add_middleware(
+app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
@@ -37,7 +37,7 @@ fast_api_app.add_middleware(
 )
 
 
-@fast_api_app.exception_handler(RequestValidationError)
+@app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     first_error = exc.errors()[0]
 
@@ -54,4 +54,4 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 # Run with: uvicorn src.app.main:app --reload
 if __name__ == "__main__":
-    uvicorn.run(fast_api_app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8000)
